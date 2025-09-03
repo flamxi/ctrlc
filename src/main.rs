@@ -54,6 +54,9 @@ impl CopyMachine {
         let lines = buffer.lines().count();
         let bytes = buffer.len();
         clipboard.set_contents(buffer).expect("couldn't copy data");
+        let _ = clipboard
+            .get_contents()
+            .expect("couldn't confirm data was copied");
 
         if self.verbose {
             println!("copied {} lines, {} bytes", lines, bytes)
